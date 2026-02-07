@@ -1,0 +1,110 @@
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background-color: #ffebee;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        overflow: hidden;
+    }
+
+    h1 {
+        color: #d32f2f;
+        font-size: 3rem;
+        margin-bottom: 50px;
+        text-align: center;
+    }
+
+    .buttons-container {
+        display: flex;
+        gap: 40px;
+        justify-content: center;
+        align-items: center;
+        min-height: 300px;
+    }
+
+    button {
+        padding: 15px 40px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    #yesBtn {
+        background-color: #ff1744;
+        color: white;
+        z-index: 2;
+    }
+
+    #noBtn {
+        background-color: #212121;
+        color: white;
+        transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    #cat-container {
+        display: none;
+        text-align: center;
+    }
+
+    #cat-container img {
+        max-width: 300px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+</style>
+
+<body>
+
+    <h1 id="question">WANNA BE MY VALENTINE?</h1>
+
+    <div class="buttons-container" id="mainContainer">
+        <button id="yesBtn">YES</button>
+        <button id="noBtn">NO</button>
+    </div>
+
+    <div id="cat-container">
+        <img src="pisica.jpg" alt="Happy Cat">
+        <h2 style="color: #d32f2f; font-size: 2.5rem;">YAY! ❤️</h2>
+        <h2 style="color: #d32f2f; font-size: 2.5rem;">❤️ (i love you!) ❤️</h2>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const catContainer = document.getElementById('cat-container');
+        const question = document.getElementById('question');
+        const mainContainer = document.getElementById('mainContainer');
+
+        let isDown = false;
+
+        noBtn.addEventListener('mouseenter', () => {
+            if (!isDown) {
+                noBtn.style.transform = 'translateY(200px)';
+            } else {
+                noBtn.style.transform = 'translateY(0)';
+            }
+            isDown = !isDown;
+        });
+
+        yesBtn.addEventListener('click', () => {
+            question.style.display = 'none';
+            mainContainer.style.display = 'none';
+            catContainer.style.display = 'block';
+
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        });
+    </script>
+</body>
